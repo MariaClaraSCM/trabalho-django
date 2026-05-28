@@ -1,0 +1,17 @@
+{% extends 'template.html' %}
+
+{% block titulo %} Listar avaliações {% endblock %}
+
+{% block conteudo %}
+
+<h1>Avaliações</h1>
+
+{% for item in avaliacoes %}
+    <div>
+        <h3>{{ item.cliente}}</h3>
+        <p>{{ item.comentario}}</p>
+        <strong>{{ item.nota}}</strong>
+    </div>
+{% endfor %}
+
+{% endblock%}

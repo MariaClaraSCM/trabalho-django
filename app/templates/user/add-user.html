@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Adicionar Usuário{% endblock %}
+
+{% block conteudo %}
+<h1>Adicionar Usuário</h1>
+
+<section class="formulario">
+    <form action="{% url 'adduser' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br>
+        <input type="submit" value="Adicionar" class="botao">
+    </form>
+</section>
+{% endblock %}

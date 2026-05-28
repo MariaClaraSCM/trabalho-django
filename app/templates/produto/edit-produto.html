@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Editar Produto{% endblock %}
+
+{% block conteudo %}
+<h1>Editar Produto</h1>
+
+<section class="formulario">
+    <form action="{% url 'editproduto' prod.id %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br>
+        <input type="submit" value="Salvar Alterações" class="botao">
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Listar Produtos{% endblock %}
+
+{% block conteudo %}
+
+<h1>Produtos Disponíveis</h1>
+
+{% if user.is_authenticated and user.is_staff %}
+    <a href="{% url 'addproduto' %}" class="botao-adm">Adicionar Produto</a>
+{% endif %}
+
+{% for prod in produtos %}
+    <div class="card-produto">
+        <img src="media/{{ prod.imagem }}" width="100">
+        <p>
+            Nome: {{ prod.nome }}<br>
+            Quantidade: {{ prod.quantidade }}<br>
+            Preço: R$ {{ prod.preco }}<br>
+            Categoria: {{ prod.categoria }}
+        </p>
+
+        {% if user.is_authenticated and not user.is_staff %}
+            <!-- Usuário logado que não é admin: botão de comprar -->
+            <form action="{% url 'comprar_produto' prod.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Comprar</button>
+            </form>
+        {% elif not user.is_authenticated %}
+            <!-- Usuário não logado: alerta -->
+            <button onclick="alert('Você precisa estar logado para comprar!')">Comprar</button>
+        {% endif %}
+
+        {% if user.is_authenticated and user.is_staff %}
+            <!-- Botões de edição e exclusão apenas para admin -->
+            <a href="{% url 'editproduto' prod.id %}" class="botao-adm">Editar</a>
+            <a href="{% url 'delproduto' prod.id %}" class="botao-adm">Excluir</a>
+        {% endif %}
+    </div>
+    <hr>
+{% endfor %}
+
+<h2>Produtos da API</h2>
+
+{% for produto in produtos_api %}
+    <div class="card-produto">
+        <h3>{{ produto.title }}</h3>
+        <img src="{{ produto.image }}" width="100">
+        <p>Preço: ${{ produto.price }}</p>
+
+        {% if user.is_authenticated and not user.is_staff %}
+            <form action="{% url 'comprar_produto_api' produto.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Comprar</button>
+            </form>
+        {% elif not user.is_authenticated %}
+            <button onclick="alert('Você precisa estar logado para comprar!')">Comprar</button>
+        {% endif %}
+
+        {% if user.is_authenticated and user.is_staff %}
+            <!-- Botões de edição/exclusão API, caso queira implementar -->
+        {% endif %}
+    </div>
+{% endfor %}
+
+{% endblock %}

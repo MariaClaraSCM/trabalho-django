@@ -1,0 +1,32 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Enviar avaliacao{% endblock %}
+
+{% block conteudo %}
+
+<h1>Avaliações</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="cliente" placeholder="nome do cliente" id="">
+
+    <textarea name="comentario" placeholder="Digite seu comentario" id=""></textarea>
+
+    <input type="number" name="nota" min="0" max="5" placeholder="nota" id="">
+
+    <button type="submit">SAlvar</button>
+
+</form>
+
+<hr>
+
+{% for item in avaliacoes %}
+    <div>
+        <h3>{{ item.cliente}}</h3>
+        <p>{{ item.comentario}}</p>
+        <strong>{{ item.nota}}</strong>
+    </div>
+{% endfor %}
+
+{% endblock%}

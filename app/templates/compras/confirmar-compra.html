@@ -1,0 +1,24 @@
+<h2>Confirmar Compra</h2>
+<p>Produto: {{ produto.nome }}</p>
+<p>Preço: R$ {{ produto.preco }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmar Compra</button>
+</form>
+
+{% extends 'template.html' %}
+
+{% block titulo %}Login{% endblock %}
+
+{% block conteudo %}
+<h2>Confirmar Compra</h2>
+<p>Produto: {{ produto.nome }}</p>
+<p>Preço: R$ {{ produto.preco }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmar Compra</button>
+</form>
+
+{% endblock%}

@@ -1,0 +1,46 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Home{% endblock %}
+
+{% block conteudo %}
+
+    <section class="banner">
+        <h1>M.Clara Papel, Encanto & Canecas!</h1>
+        <p>
+            Bem-vindo(a) ao M.Clara Papel, Encanto & Canecas! Descubra uma seleção de itens de papelaria e canecas personalizadas, feitos com carinho e atenção aos detalhes. Transforme seu dia a dia com um toque de encanto e criatividade em cada peça.
+        </p>
+        <a href="{% url 'cadastro' %}">Crie sua conta!</a>
+    </section>
+
+    <section class="oquefazemos">
+        <h2>O que fazemos</h2>
+        <p>Produzimos papelaria personalizada e canecas encantadoras, perfeitas para presentear ou para seu uso diário.</p>
+        <div class="cards pqagente">
+            <div class="card">
+                <h3>Produtos Personalizados</h3>
+                <p>Cadernos, agendas e itens de papelaria com design exclusivo.</p>
+            </div>
+            <div class="card">
+                <h3>Canecas Criativas</h3>
+                <p>Canecas temáticas, decorativas e personalizadas para todas as ocasiões.</p>
+            </div>
+            <div class="card">
+                <h3>Atendimento Especial</h3>
+                <p>Todo carinho e atenção na preparação de cada pedido.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="avaliacaoclientes">
+        <h2>O que nossos clientes dizem</h2>
+        {% for item in avaliacoes %}
+            <div class="card">
+                <h3>{{ item.cliente }}</h3>
+                <p>{{ item.comentario }}</p>
+                <strong>Nota: {{ item.nota }}/5</strong>
+            </div>
+        {% empty %}
+            <p>Nenhuma avaliação ainda. Seja o(a) primeiro(a) a avaliar nossos produtos!</p>
+        {% endfor %}
+    </section>
+{% endblock %}

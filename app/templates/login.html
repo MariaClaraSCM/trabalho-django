@@ -1,0 +1,19 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Login{% endblock %}
+
+{% block conteudo %}
+<h1>Faça Login</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Entrar</button>
+
+</form>
+
+
+
+{% endblock%}

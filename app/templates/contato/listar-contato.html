@@ -1,0 +1,38 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Listar contatos{% endblock %}
+
+{% block conteudo %}
+<h1>Contatos</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Assunto</th>
+            <th>Mensagem</th>
+            <th>Config</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for cont in contatos %}
+        <tr>
+            <td>{{ cont.id }}</td>
+            <td>{{ cont.nome }}</td>
+            <td>{{ cont.email }}</td>
+            <td>{{ cont.assunto }}</td>
+            <td>{{ cont.mensagem }}</td>
+            <td>
+                <a href="{% url 'delcontato' cont.id %}" class="linkExcluir">
+                    Excluir
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Adicionar categoria{% endblock%}
+
+{% block conteudo %}
+    <h1>Adicionar categoria</h1>
+
+    <br>
+
+    <form action="{% url 'addcategoria' %}" method="post">
+        {% csrf_token %}
+        {{form}}
+        <br>
+        <input type="submit" value="adicionar">
+    </form>
+{% endblock %}

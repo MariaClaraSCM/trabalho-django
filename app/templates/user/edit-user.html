@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Editar Usuário{% endblock %}
+
+{% block conteudo %}
+<h1>Editar Usuário</h1>
+
+<section class="formulario">
+    <form action="{% url 'edituser' user.id %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br>
+        <input type="submit" value="Salvar Alterações" class="botao">
+    </form>
+</section>
+{% endblock %}

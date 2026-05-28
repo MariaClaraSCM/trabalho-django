@@ -1,0 +1,18 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Enviar contato{% endblock%}
+
+{% block conteudo %}
+<h1>Formulario para contato</h1>
+
+<br>
+
+<section class="formulario">
+    <form action="{% url 'addcontato' %}" method="post">
+        {% csrf_token %}
+        {{form}}
+        <input type="submit" value="Enviar" class="botao">
+    </form>
+</section>
+
+{% endblock %}

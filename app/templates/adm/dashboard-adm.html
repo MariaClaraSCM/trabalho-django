@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block conteudo %}
+    <h1>Dashboard</h1>
+    <div class="cards">
+        <a href="{% url 'listarusers' %}"><div class="card"><h2>Usuários</h2></div></a>
+        <a href="{% url 'listarprodutos'%}"><div class="card"><h2>Produtos</h2></div></a>
+        <a href="{% url 'listarcategorias'%}"><div class="card"><h2>Categoria</h2></div></a>
+        <a href="{% url 'listarcompras'%}"><div class="card"><h2>Vendas</h2></div></a>
+        <a href="{% url 'listarcontatos'%}"><div class="card"><h2>Contatos</h2></div></a>
+        <a href="{% url 'listaravaliacoes'%}"><div class="card"><h2>Avaliações</h2></div></a>
+    </div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block titulo %}{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'quemsomos' %}">Quem somos</a>
+            <a href="{% url 'listarprodutos'%}">Produtos</a>
+            <a href="{% url 'addcontato' %}">Contato</a>
+
+            {% if user.is_authenticated %}
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <label>Olá, {{ user.username }}</label>
+                    {% if user.is_staff %}
+                        <a href="{% url 'dashboard' %}">Dashboard</a>
+                    {% else %}
+                        <a href="{% url 'dashboarduser' %}">Dashboard</a>
+                    {% endif %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Entrar</a>
+                <a href="{% url 'cadastro' %}">Cadastre-se</a>
+            {% endif %}
+        </nav>
+    </header>
+    
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>M.Clara Papel, Encanto & Canecas</h4>
+                <p>Transforme seu dia a dia com itens de papelaria e canecas personalizados!</p>
+            </div>
+            <div class="footer-links">
+                <h5>Links Úteis</h5>
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'quemsomos' %}">Quem Somos</a></li>
+                    <li><a href="{% url 'listarprodutos' %}">Produtos</a></li>
+                    <li><a href="{% url 'addcontato' %}">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-redes">
+                <h5>Siga-nos</h5>
+                <ul>
+                    <li><a href="https://www.instagram.com/m.clara.papel" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/m.clara.papel" target="_blank">Facebook</a></li>
+                    <li><a href="https://www.whatsapp.com" target="_blank">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 M.Clara Papel, Encanto & Canecas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

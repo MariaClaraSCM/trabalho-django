@@ -1,0 +1,42 @@
+{% extends 'template.html' %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block conteudo %}
+    <h1>Meu perfil</h1>
+
+<table>
+    <thead>
+        <th>Usuario</th>
+        <th>E-mail</th>
+        <th>Segurança</th>
+    </thead>
+    <tbody>
+        <td>{{ user.username}}</td>
+        <td>{{ user.email }}</td>
+        <td><a href="{% url 'alterarsenha' %}">Alterar senha</a></td>
+    </tbody>
+</table>
+
+<h2>Histórico de compras</h2>
+
+{% for compra in compras %}
+    <div class="card-compra">
+        <p>Produto: {{ compra.produto.nome }}</p>
+        <p>Quantidade: {{ compra.quantidade }}</p>
+        <p>Valor: R$ {{ compra.valor }}</p>
+        <p>Data: {{ compra.data|date:"d/m/Y H:i" }}</p>
+
+        {% if pode_avaliar %}
+            {% if compra.id not in avaliacoes_por_compra %}
+                <a href="{% url 'addAvaliacao' compra.id %}" class="botao-avaliar">Avaliar</a>
+            {% else %}
+                <p>Você já avaliou esta compra</p>
+            {% endif %}
+        {% endif %}
+    </div>
+{% empty %}
+    <p>Você ainda não realizou nenhuma compra.</p>
+{% endfor %}
+
+{% endblock %}
